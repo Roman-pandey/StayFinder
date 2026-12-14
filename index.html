@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StayFinder – Holiday rentals, cabins, beach houses and more</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ff385c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a href="#" class="logo" aria-label="StayFinder home"><svg width="30" height="30" viewBox="0 0 32 32"><path fill="#ff385c" d="M16 2C9 2 4 8 4 14c0 8 12 16 12 16s12-8 12-16c0-6-5-12-12-12zm0 17a5 5 0 110-10 5 5 0 010 10z"/></svg><span>stayfinder</span></a>
+    <nav class="tabs" aria-label="Main"><a class="on" href="#">Stays</a><a href="#nearby">Experiences</a><a href="#trending">Online</a></nav>
+    <div class="hdr-r">
+      <a href="#" class="host" id="hostBtn">Become a host</a>
+      <button class="icon-btn" aria-label="Language">🌐</button>
+      <div class="pos">
+        <button class="user" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span class="av">A</span></button>
+        <div class="menu" id="menu" hidden>
+          <button data-act="wish">Wishlist <b id="wishN">0</b></button>
+          <button data-act="home">All stays</button>
+          <hr>
+          <a href="#popular">Popular destinations</a><a href="#trending">Trending stays</a><a href="#nearby">Explore nearby</a>
+          <hr>
+          <a href="#" id="hostLink">Become a host</a><a href="#footer">Help centre</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <form class="search" id="searchForm" autocomplete="off">
+      <label class="sf" for="dest"><span>Where</span><input id="dest" placeholder="Search destinations" list="places"></label>
+      <datalist id="places"></datalist>
+      <label class="sf" for="cin"><span>Check in</span><input type="date" id="cin"></label>
+      <label class="sf" for="cout"><span>Check out</span><input type="date" id="cout"></label>
+      <div class="sf pos" id="whoBox"><button type="button" class="who" id="whoBtn"><span>Who</span><em id="whoTxt">Add guests</em></button>
+        <div class="pop" id="whoPop" hidden>
+          <div class="ctr"><div><b>Adults</b><small>Ages 13 or above</small></div><div class="c"><button type="button" data-g="adults" data-d="-1">−</button><i id="v-adults">1</i><button type="button" data-g="adults" data-d="1">+</button></div></div>
+          <div class="ctr"><div><b>Children</b><small>Ages 2–12</small></div><div class="c"><button type="button" data-g="children" data-d="-1">−</button><i id="v-children">0</i><button type="button" data-g="children" data-d="1">+</button></div></div>
+          <div class="ctr"><div><b>Infants</b><small>Under 2</small></div><div class="c"><button type="button" data-g="infants" data-d="-1">−</button><i id="v-infants">0</i><button type="button" data-g="infants" data-d="1">+</button></div></div>
+        </div>
+      </div>
+      <button class="go" type="submit" aria-label="Search"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="4"><circle cx="14" cy="14" r="10"/><path d="M22 22l8 8" stroke-linecap="round"/></svg><span>Search</span></button>
+    </form>
+  </div>
+</header>
+
+<div class="cats-bar" id="catsBar">
+  <div class="wrap cats-in">
+    <div class="cats" id="cats" role="tablist"></div>
+    <button class="filt" id="filtBtn" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round"><path d="M2 4h8M13 4h1M2 12h1M6 12h8"/><circle cx="11.5" cy="4" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/></svg>Filters</button>
+  </div>
+  <div class="wrap"><div class="fpanel" id="fpanel" hidden>
+    <label>Max price per night: <b id="pTxt">₹30,000</b><input type="range" id="price" min="2000" max="30000" step="500" value="30000"></label>
+    <label>Minimum rating<select id="rate"><option value="0">Any</option><option value="4.5">4.5+</option><option value="4.7">4.7+</option><option value="4.85">4.85+</option></select></label>
+    <label>Sort by<select id="sort"><option value="rec">Recommended</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="rate">Top rated</option></select></label>
+    <button type="button" class="link" id="reset">Clear all</button>
+  </div></div>
+</div>
+
+<main class="wrap">
+  <div class="rhead" id="rhead"></div>
+  <section id="grid" class="grid" aria-live="polite"></section>
+
+  <section class="sec" id="popular"><h2>Popular destinations</h2><div class="chips" id="popularChips"></div></section>
+  <section class="sec" id="trending"><h2>Trending stays</h2><div class="rw"><button class="ra l" data-scroll="trendRow:-1" aria-label="Scroll left">‹</button><div class="row" id="trendRow"></div><button class="ra r" data-scroll="trendRow:1" aria-label="Scroll right">›</button></div></section>
+  <section class="sec" id="recommended"><h2>Recommended for you</h2><div class="rw"><button class="ra l" data-scroll="recRow:-1" aria-label="Scroll left">‹</button><div class="row" id="recRow"></div><button class="ra r" data-scroll="recRow:1" aria-label="Scroll right">›</button></div></section>
+  <section class="sec" id="nearby"><h2>Explore nearby destinations</h2><div class="near" id="nearGrid"></div></section>
+</main>
+
+<footer id="footer"><div class="wrap">
+  <div class="fcols">
+    <div><h4>Support</h4><a href="#">Help Centre</a><a href="#">Cancellation options</a><a href="#">Safety information</a><a href="#">Report a concern</a><a href="#">Accessibility</a></div>
+    <div><h4>Hosting</h4><a href="#">List your home</a><a href="#">Host protection</a><a href="#">Hosting resources</a><a href="#">Community forum</a><a href="#">Hosting responsibly</a></div>
+    <div><h4>StayFinder</h4><a href="#">Newsroom</a><a href="#">New features</a><a href="#">Careers</a><a href="#">Investors</a><a href="#">Gift cards</a></div>
+    <div><h4>Destinations</h4><a href="#" data-q="Goa">Goa</a><a href="#" data-q="Manali">Manali</a><a href="#" data-q="Udaipur">Udaipur</a><a href="#" data-q="Munnar">Munnar</a><a href="#" data-q="Jaipur">Jaipur</a></div>
+  </div>
+  <div class="fbot"><span>© 2026 StayFinder, Inc. · Privacy · Terms · Sitemap</span><span>English (IN) · ₹ INR</span></div>
+  <p class="note">StayFinder is an independent demo project and is not affiliated with any booking service.</p>
+</div></footer>
+
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle"><button class="mclose" id="mClose" aria-label="Close">✕</button><div id="mBody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
